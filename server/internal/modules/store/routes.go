@@ -9,6 +9,6 @@ import (
 func RegisterRoutes(api *gin.RouterGroup) {
 	g := api.Group("/stores")
 	g.GET("", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"message": "TODO: 门店管理与数据权限"})
+		c.JSON(http.StatusOK, gin.H{"items": []gin.H{{"id": 1, "name": "总店", "city": "杭州"}, {"id": 2, "name": "西湖店", "city": "杭州"}}})
 	})
 }

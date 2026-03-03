@@ -9,9 +9,14 @@ import (
 func RegisterRoutes(api *gin.RouterGroup) {
 	g := api.Group("/finance")
 	g.GET("/daily-summary", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"message": "TODO: 日结/月结统计（接入MySQL聚合）"})
+		c.JSON(http.StatusOK, gin.H{
+			"totalIncome":  5800.5,
+			"refundAmount": 120,
+			"netIncome":    5680.5,
+			"orderCount":   162,
+		})
 	})
 	g.GET("/reconcile", func(c *gin.Context) {
-		c.JSON(http.StatusOK, gin.H{"message": "TODO: 平台账单对账"})
+		c.JSON(http.StatusOK, gin.H{"items": []gin.H{{"platform": "meituan", "status": "pending", "amount": 1200}, {"platform": "eleme", "status": "done", "amount": 980}}})
 	})
 }

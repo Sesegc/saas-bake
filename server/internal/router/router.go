@@ -5,7 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"saas-bake/server/internal/auth"
 	"saas-bake/server/internal/config"
+	"saas-bake/server/internal/middleware"
+	authmodule "saas-bake/server/internal/modules/auth"
 	bimodule "saas-bake/server/internal/modules/bi"
 	"saas-bake/server/internal/modules/cashier"
 	"saas-bake/server/internal/modules/finance"
@@ -22,19 +25,25 @@ func New(cfg config.Config) *gin.Engine {
 		r.Use(corsMiddleware())
 	}
 
+	authSvc := auth.NewService()
+
 	r.GET("/healthz", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": cfg.AppName})
 	})
 
 	api := r.Group("/api/v1")
-	cashier.RegisterRoutes(api)
-	finance.RegisterRoutes(api)
-	product.RegisterRoutes(api)
-	storemodule.RegisterRoutes(api)
-	staff.RegisterRoutes(api)
-	inventory.RegisterRoutes(api)
-	member.RegisterRoutes(api)
-	bimodule.RegisterRoutes(api)
+	authmodule.RegisterRoutes(api, authSvc)
+
+	secure := api.Group("")
+	secure.Use(middleware.RequireAuth(authSvc))
+	cashier.RegisterRoutes(secure)
+	finance.RegisterRoutes(secure)
+	product.RegisterRoutes(secure)
+	storemodule.RegisterRoutes(secure)
+	staff.RegisterRoutes(secure)
+	inventory.RegisterRoutes(secure)
+	member.RegisterRoutes(secure)
+	bimodule.RegisterRoutes(secure)
 	return r
 }
 
