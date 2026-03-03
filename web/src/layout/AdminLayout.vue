@@ -7,6 +7,7 @@
         <el-menu-item index="/cashier">收银管理</el-menu-item>
         <el-menu-item index="/products">商品管理</el-menu-item>
         <el-menu-item index="/members">会员管理</el-menu-item>
+        <el-menu-item index="/stores">门店管理</el-menu-item>
         <el-menu-item index="/finance">财务管理</el-menu-item>
         <el-menu-item index="/inventory">库存预警</el-menu-item>
       </el-menu>

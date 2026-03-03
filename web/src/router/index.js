@@ -8,6 +8,7 @@ import ProductsView from '../views/ProductsView.vue'
 import MembersView from '../views/MembersView.vue'
 import FinanceView from '../views/FinanceView.vue'
 import InventoryView from '../views/InventoryView.vue'
+import StoresView from '../views/StoresView.vue'
 
 const routes = [
   { path: '/login', name: 'login', component: LoginView },
@@ -21,7 +22,8 @@ const routes = [
       { path: '/products', component: ProductsView },
       { path: '/members', component: MembersView },
       { path: '/finance', component: FinanceView },
-      { path: '/inventory', component: InventoryView }
+      { path: '/inventory', component: InventoryView },
+      { path: '/stores', component: StoresView }
     ]
   }
 ]

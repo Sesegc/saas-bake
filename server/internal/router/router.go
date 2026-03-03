@@ -24,14 +24,27 @@ func New(cfg config.Config) *gin.Engine {
 	if cfg.AllowCors {
 		r.Use(corsMiddleware())
 	}
-
 	authSvc := auth.NewService()
 
 	r.GET("/healthz", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok", "service": cfg.AppName})
 	})
 
-	api := r.Group("/api/v1")
+	registerAPI(r.Group("/api/v1"), authSvc)
+	registerAPI(r.Group("/api"), authSvc)
+
+	r.NoRoute(func(c *gin.Context) {
+		c.JSON(http.StatusNotFound, gin.H{
+			"error":   "route not found",
+			"hint":    "use /api/v1 or /api prefix",
+			"path":    c.Request.URL.Path,
+			"example": []string{"/api/v1/auth/login", "/api/auth/login"},
+		})
+	})
+	return r
+}
+
+func registerAPI(api *gin.RouterGroup, authSvc *auth.Service) {
 	authmodule.RegisterRoutes(api, authSvc)
 
 	secure := api.Group("")
@@ -44,7 +57,6 @@ func New(cfg config.Config) *gin.Engine {
 	inventory.RegisterRoutes(secure)
 	member.RegisterRoutes(secure)
 	bimodule.RegisterRoutes(secure)
-	return r
 }
 
 func corsMiddleware() gin.HandlerFunc {
